@@ -12,11 +12,11 @@ A hands-on journey through machine learning, one Jupyter notebook at a time, usi
 
 ```
 .
-├── datasets/     # Raw datasets (downloaded via kagglehub)
+├── datasets/     # Raw datasets, one subfolder per dataset (downloaded via kagglehub)
+├── docs/         # Theory notes (BASICS.md)
 ├── notebooks/    # Topic-wise Jupyter notebooks
 ├── src/ml/       # Reusable helper code
-├── pyproject.toml
-└── uv.lock
+└── pyproject.toml
 ```
 
 ## Setup
@@ -42,12 +42,15 @@ uv run jupyter lab
 | Dataset | Source | Used In |
 | --- | --- | --- |
 | Social Network Ads | [Kaggle: d4rklucif3r/social-network-ads](https://www.kaggle.com/datasets/d4rklucif3r/social-network-ads) | `z-score-standardisation.ipynb` |
+| Wines | [Kaggle: ssg8055/wines-dataset](https://www.kaggle.com/datasets/ssg8055/wines-dataset) | `min-max-normalisation.ipynb` |
 
 ## Learning Roadmap
 
 ### 1. Data Preprocessing & Feature Engineering
+
 - [x] Standardisation (Z-score) — [`notebooks/z-score-standardisation.ipynb`](notebooks/z-score-standardisation.ipynb)
-- [ ] Normalisation (Min-Max, Robust scaling)
+- [x] Normalisation (Min-Max) — [`notebooks/min-max-normalisation.ipynb`](notebooks/min-max-normalisation.ipynb)
+- [ ] Normalisation (Robust, MaxAbs scaling)
 - [ ] Handling missing values
 - [ ] Encoding categorical data (One-Hot, Ordinal, Target)
 - [ ] Outlier detection and treatment
@@ -55,12 +58,14 @@ uv run jupyter lab
 - [ ] Train/test split & cross-validation
 
 ### 2. Supervised Learning: Regression
+
 - [ ] Simple & multiple linear regression
 - [ ] Polynomial regression
 - [ ] Regularisation (Ridge, Lasso, ElasticNet)
 - [ ] Regression metrics (MAE, MSE, RMSE, R²)
 
 ### 3. Supervised Learning: Classification
+
 - [ ] Logistic regression
 - [ ] K-Nearest Neighbours
 - [ ] Naive Bayes
@@ -69,11 +74,13 @@ uv run jupyter lab
 - [ ] Classification metrics (confusion matrix, precision, recall, F1, ROC-AUC)
 
 ### 4. Ensemble Methods
+
 - [ ] Bagging & Random Forest
 - [ ] Boosting (AdaBoost, Gradient Boosting, XGBoost, LightGBM)
 - [ ] Stacking
 
 ### 5. Unsupervised Learning
+
 - [ ] K-Means clustering
 - [ ] Hierarchical clustering
 - [ ] DBSCAN
@@ -81,11 +88,13 @@ uv run jupyter lab
 - [ ] Anomaly detection
 
 ### 6. Model Tuning
+
 - [ ] Hyperparameter tuning (Grid, Random, Bayesian search)
 - [ ] Bias-variance trade-off
 - [ ] Pipelines with scikit-learn
 
 ### 7. Deep Learning
+
 - [ ] Neural network fundamentals
 - [ ] PyTorch basics
 - [ ] CNNs for images
@@ -93,16 +102,19 @@ uv run jupyter lab
 - [ ] Transformers
 
 ### 8. NLP & LLMs
+
 - [ ] Text preprocessing & embeddings
 - [ ] Fine-tuning pretrained models
 - [ ] Retrieval-augmented generation (RAG)
 
 ### 9. MLOps
+
 - [ ] Experiment tracking (MLflow)
 - [ ] Model serving
 - [ ] ML pipelines
 
 ### 10. Projects
+
 - [ ] End-to-end capstone projects
 
 ## Notebook Conventions
