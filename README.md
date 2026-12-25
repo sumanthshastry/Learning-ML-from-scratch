@@ -15,7 +15,7 @@ A hands-on journey through machine learning, one Jupyter notebook at a time, usi
 ├── datasets/     # Raw datasets, one subfolder per dataset (downloaded via kagglehub)
 ├── docs/         # Theory notes (BASICS.md)
 ├── notebooks/    # Topic-wise Jupyter notebooks
-├── src/ml/       # Reusable helper code
+├── src/ml/       # Shared helpers used by every notebook
 └── pyproject.toml
 ```
 
@@ -122,6 +122,18 @@ uv run jupyter lab
 - One concept per notebook, named in `kebab-case` (e.g. `z-score-standardisation.ipynb`)
 - Each notebook follows: **Concept → Data loading → Implementation → Visualisation → Takeaways**
 - Download datasets with `kagglehub` so results are reproducible
+
+### Shared helpers (`src/ml`)
+
+The repeated steps live in the `ml` package, which `uv sync` installs into `.venv`, so notebooks can `from ml import ...`.
+
+| Module | Helpers |
+| --- | --- |
+| `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)` |
+| `ml.preprocessing` | `split_features_target(df, target)`; `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)` |
+| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts |
+
+Notebooks load the extension `%autoreload 2`, so edits to `src/ml` are picked up without restarting the kernel.
 
 ## Resources
 
