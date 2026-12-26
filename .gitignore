@@ -23,6 +23,6 @@ dist/
 kaggle.json
 
 # kagglehub download markers
-datasets/.complete/
+datasets/**/.complete/
 
 uv.lock
