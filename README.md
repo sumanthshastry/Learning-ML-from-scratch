@@ -49,7 +49,7 @@ uv run jupyter lab
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
-| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb` |
+| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb` |
 
 ## Learning Roadmap
 
@@ -65,8 +65,10 @@ uv run jupyter lab
 - [ ] Encoding categorical data (Target)
 - [x] Column Transformer (imputation + encoding in one step) — [`notebooks/01-preprocessing/column-transformer.ipynb`](notebooks/01-preprocessing/column-transformer.ipynb)
 - [ ] Outlier detection and treatment
-- [ ] Feature selection
-- [ ] Train/test split & cross-validation
+- [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
+- [ ] Feature selection (RFE, model-based, variance threshold)
+- [x] Train/test split & k-fold cross-validation (`cross_val_score`) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
+- [ ] Cross-validation strategies (stratified, group, time-series)
 
 ### 2. Supervised Learning: Regression
 
@@ -100,10 +102,11 @@ uv run jupyter lab
 
 ### 6. Model Tuning
 
-- [ ] Hyperparameter tuning (Grid, Random, Bayesian search)
+- [x] Hyperparameter tuning (Grid search with `GridSearchCV`) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
+- [ ] Hyperparameter tuning (Random, Bayesian search)
 - [ ] Bias-variance trade-off
 - [x] End-to-end workflow without a pipeline (impute, encode, train a decision tree, export with pickle) — [`without-pipeline-train`](notebooks/06-model-tuning/without-pipeline-train.ipynb), [`without-pipeline-predict`](notebooks/06-model-tuning/without-pipeline-predict.ipynb)
-- [ ] Pipelines with scikit-learn
+- [x] Pipelines with scikit-learn (impute, encode, scale, select features and train in one object, export once) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb), [`with-pipeline-predict`](notebooks/06-model-tuning/with-pipeline-predict.ipynb)
 
 ### 7. Deep Learning
 
