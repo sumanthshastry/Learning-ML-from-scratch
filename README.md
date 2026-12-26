@@ -14,6 +14,7 @@ A hands-on journey through machine learning, one Jupyter notebook at a time, usi
 .
 ├── datasets/     # Raw datasets, one subfolder per dataset (downloaded via kagglehub)
 ├── docs/         # Theory notes (BASICS.md)
+├── models/       # Trained models and fitted transformers exported with pickle
 ├── notebooks/    # Topic-wise Jupyter notebooks
 ├── src/ml/       # Shared helpers used by every notebook
 └── pyproject.toml
@@ -46,6 +47,7 @@ uv run jupyter lab
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
+| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline.ipynb` |
 
 ## Learning Roadmap
 
@@ -54,7 +56,8 @@ uv run jupyter lab
 - [x] Standardisation (Z-score) — [`notebooks/z-score-standardisation.ipynb`](notebooks/z-score-standardisation.ipynb)
 - [x] Normalisation (Min-Max) — [`notebooks/min-max-normalisation.ipynb`](notebooks/min-max-normalisation.ipynb)
 - [ ] Normalisation (Robust, MaxAbs scaling)
-- [ ] Handling missing values
+- [x] Handling missing values (mean / most-frequent imputation) — [`column-transformer`](notebooks/column-transformer.ipynb), [`without-pipeline`](notebooks/without-pipeline.ipynb)
+- [ ] Handling missing values (missing-data analysis, missing indicators, median / KNN / iterative imputation)
 - [x] Encoding categorical data (Ordinal) — [`notebooks/ordinal-encoding.ipynb`](notebooks/ordinal-encoding.ipynb)
 - [x] Encoding categorical data (One-Hot) — [`notebooks/one-hot-encoding.ipynb`](notebooks/one-hot-encoding.ipynb)
 - [ ] Encoding categorical data (Target)
@@ -97,6 +100,7 @@ uv run jupyter lab
 
 - [ ] Hyperparameter tuning (Grid, Random, Bayesian search)
 - [ ] Bias-variance trade-off
+- [x] End-to-end workflow without a pipeline (impute, encode, train a decision tree, export with pickle) — [`notebooks/without-pipeline.ipynb`](notebooks/without-pipeline.ipynb)
 - [ ] Pipelines with scikit-learn
 
 ### 7. Deep Learning
