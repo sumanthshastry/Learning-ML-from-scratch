@@ -43,6 +43,7 @@ uv run jupyter lab
 | --- | --- | --- |
 | Social Network Ads | [Kaggle: d4rklucif3r/social-network-ads](https://www.kaggle.com/datasets/d4rklucif3r/social-network-ads) | `z-score-standardisation.ipynb` |
 | Wines | [Kaggle: ssg8055/wines-dataset](https://www.kaggle.com/datasets/ssg8055/wines-dataset) | `min-max-normalisation.ipynb` |
+| Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 
 ## Learning Roadmap
 
@@ -52,7 +53,8 @@ uv run jupyter lab
 - [x] Normalisation (Min-Max) — [`notebooks/min-max-normalisation.ipynb`](notebooks/min-max-normalisation.ipynb)
 - [ ] Normalisation (Robust, MaxAbs scaling)
 - [ ] Handling missing values
-- [ ] Encoding categorical data (One-Hot, Ordinal, Target)
+- [x] Encoding categorical data (Ordinal) — [`notebooks/ordinal-encoding.ipynb`](notebooks/ordinal-encoding.ipynb)
+- [ ] Encoding categorical data (One-Hot, Target)
 - [ ] Outlier detection and treatment
 - [ ] Feature selection
 - [ ] Train/test split & cross-validation
@@ -130,7 +132,7 @@ The repeated steps live in the `ml` package, which `uv sync` installs into `.ven
 | Module | Helpers |
 | --- | --- |
 | `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)` |
-| `ml.preprocessing` | `split_features_target(df, target)`; `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)` |
+| `ml.preprocessing` | `split_features_target(df, target, features=None)` takes columns by name or position (e.g. `target=-1, features=slice(0, 2)`); `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)` |
 | `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts |
 
 Notebooks load the extension `%autoreload 2`, so edits to `src/ml` are picked up without restarting the kernel.

@@ -6,14 +6,29 @@ from sklearn.model_selection import train_test_split
 
 def split_features_target(
     df: pd.DataFrame,
-    target: str,
+    target: str | int,
+    features: list[str] | slice | None = None,
     test_size: float = 0.3,
     random_state: int = 0,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
-    """Return ``x_train, x_test, y_train, y_test`` with ``target`` as the label column."""
+    """Return ``x_train, x_test, y_train, y_test``.
+
+    ``target`` is a column name or position (e.g. ``-1`` for the last column).
+    ``features`` is a list of column names or a positional slice (e.g. ``slice(0, 2)``);
+    by default every column except the target is used.
+    """
+    target_name = df.columns[target] if isinstance(target, int) else target
+
+    if features is None:
+        x = df.drop(columns=target_name)
+    elif isinstance(features, slice):
+        x = df.iloc[:, features]
+    else:
+        x = df[features]
+
     return train_test_split(
-        df.drop(columns=target),
-        df[target],
+        x,
+        df[target_name],
         test_size=test_size,
         random_state=random_state,
     )
