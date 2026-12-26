@@ -44,6 +44,7 @@ uv run jupyter lab
 | Social Network Ads | [Kaggle: d4rklucif3r/social-network-ads](https://www.kaggle.com/datasets/d4rklucif3r/social-network-ads) | `z-score-standardisation.ipynb` |
 | Wines | [Kaggle: ssg8055/wines-dataset](https://www.kaggle.com/datasets/ssg8055/wines-dataset) | `min-max-normalisation.ipynb` |
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
+| Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 
 ## Learning Roadmap
 
@@ -54,7 +55,8 @@ uv run jupyter lab
 - [ ] Normalisation (Robust, MaxAbs scaling)
 - [ ] Handling missing values
 - [x] Encoding categorical data (Ordinal) — [`notebooks/ordinal-encoding.ipynb`](notebooks/ordinal-encoding.ipynb)
-- [ ] Encoding categorical data (One-Hot, Target)
+- [x] Encoding categorical data (One-Hot) — [`notebooks/one-hot-encoding.ipynb`](notebooks/one-hot-encoding.ipynb)
+- [ ] Encoding categorical data (Target)
 - [ ] Outlier detection and treatment
 - [ ] Feature selection
 - [ ] Train/test split & cross-validation
