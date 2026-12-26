@@ -1,7 +1,70 @@
+from typing import Any, Callable
+
 import numpy as np
 import pandas as pd
-from sklearn.base import TransformerMixin
-from sklearn.model_selection import train_test_split
+from sklearn.base import TransformerMixin, clone
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import cross_val_score, train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, PowerTransformer
+
+
+def _reciprocal(x):
+    # +1 keeps zeros from dividing by zero
+    return 1 / (x + 1)
+
+
+# Name -> NumPy function, or an already-built transformer. ``None`` means "leave the data as is".
+COMMON_TRANSFORMS: dict[str, Callable | TransformerMixin | None] = {
+    "none": None,
+    "log1p": np.log1p,
+    "sqrt": np.sqrt,
+    "cbrt": np.cbrt,
+    "square": np.square,
+    "reciprocal": _reciprocal,
+    "yeo-johnson": PowerTransformer(method="yeo-johnson"),
+}
+
+
+def to_transformer(transform: Callable | TransformerMixin | None) -> TransformerMixin:
+    """Turn a function, a transformer or ``None`` (no change) into an unfitted transformer."""
+    if transform is None:
+        return FunctionTransformer()
+    if isinstance(transform, TransformerMixin):
+        return clone(transform)
+    return FunctionTransformer(func=transform)
+
+
+def compare_transforms(
+    x_train: pd.DataFrame,
+    x_test: pd.DataFrame,
+    y_train: pd.Series,
+    y_test: pd.Series,
+    models: dict[str, Any],
+    transforms: dict[str, Callable | TransformerMixin | None] | None = None,
+    cv: int = 10,
+) -> pd.DataFrame:
+    """Score every model under every transform: test accuracy and mean cross-validation accuracy.
+
+    ``transforms`` maps a name to a function (wrapped in ``FunctionTransformer``), a ready-made
+    transformer (e.g. ``PowerTransformer()``), or ``None`` for no transformation.
+    Defaults to ``COMMON_TRANSFORMS``. Each transform is fitted on the training data only, and
+    cross-validation refits it inside every fold so no validation data leaks into it.
+    """
+    transforms = COMMON_TRANSFORMS if transforms is None else transforms
+    rows = {}
+    for t_name, transform in transforms.items():
+        transformer = to_transformer(transform)
+
+        scores = {}
+        for m_name, model in models.items():
+            pipeline = make_pipeline(transformer, clone(model))
+            pipeline.fit(x_train, y_train)
+            scores[(m_name, "test")] = accuracy_score(y_test, pipeline.predict(x_test))
+            scores[(m_name, "cv")] = cross_val_score(pipeline, x_train, y_train, scoring="accuracy", cv=cv).mean()
+        rows[t_name] = scores
+
+    return pd.DataFrame.from_dict(rows, orient="index").round(3)
 
 
 def split_features_target(

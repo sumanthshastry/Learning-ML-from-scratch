@@ -16,6 +16,8 @@ dependencies = [
     "pandas>=3.1.2",
     "pandas-stubs~=3.1.2",
     "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "scipy-stubs~=1.18.1",
     "seaborn>=0.13.2",
 ]
 
