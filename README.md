@@ -14,8 +14,10 @@ A hands-on journey through machine learning, one Jupyter notebook at a time, usi
 .
 ├── datasets/     # Raw datasets, one subfolder per dataset (downloaded via kagglehub)
 ├── docs/         # Theory notes (BASICS.md)
-├── models/       # Trained models and fitted transformers exported with pickle
-├── notebooks/    # Topic-wise Jupyter notebooks
+├── models/       # Pickled models and fitted transformers, one subfolder per lesson
+├── notebooks/    # Jupyter notebooks, one subfolder per roadmap section
+│   ├── 01-preprocessing/
+│   └── 06-model-tuning/
 ├── src/ml/       # Shared helpers used by every notebook
 └── pyproject.toml
 ```
@@ -47,21 +49,21 @@ uv run jupyter lab
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
-| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline.ipynb` |
+| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb` |
 
 ## Learning Roadmap
 
 ### 1. Data Preprocessing & Feature Engineering
 
-- [x] Standardisation (Z-score) — [`notebooks/z-score-standardisation.ipynb`](notebooks/z-score-standardisation.ipynb)
-- [x] Normalisation (Min-Max) — [`notebooks/min-max-normalisation.ipynb`](notebooks/min-max-normalisation.ipynb)
+- [x] Standardisation (Z-score) — [`notebooks/01-preprocessing/z-score-standardisation.ipynb`](notebooks/01-preprocessing/z-score-standardisation.ipynb)
+- [x] Normalisation (Min-Max) — [`notebooks/01-preprocessing/min-max-normalisation.ipynb`](notebooks/01-preprocessing/min-max-normalisation.ipynb)
 - [ ] Normalisation (Robust, MaxAbs scaling)
-- [x] Handling missing values (mean / most-frequent imputation) — [`column-transformer`](notebooks/column-transformer.ipynb), [`without-pipeline`](notebooks/without-pipeline.ipynb)
+- [x] Handling missing values (mean / most-frequent imputation) — [`column-transformer`](notebooks/01-preprocessing/column-transformer.ipynb), [`without-pipeline-train`](notebooks/06-model-tuning/without-pipeline-train.ipynb)
 - [ ] Handling missing values (missing-data analysis, missing indicators, median / KNN / iterative imputation)
-- [x] Encoding categorical data (Ordinal) — [`notebooks/ordinal-encoding.ipynb`](notebooks/ordinal-encoding.ipynb)
-- [x] Encoding categorical data (One-Hot) — [`notebooks/one-hot-encoding.ipynb`](notebooks/one-hot-encoding.ipynb)
+- [x] Encoding categorical data (Ordinal) — [`notebooks/01-preprocessing/ordinal-encoding.ipynb`](notebooks/01-preprocessing/ordinal-encoding.ipynb)
+- [x] Encoding categorical data (One-Hot) — [`notebooks/01-preprocessing/one-hot-encoding.ipynb`](notebooks/01-preprocessing/one-hot-encoding.ipynb)
 - [ ] Encoding categorical data (Target)
-- [x] Column Transformer (imputation + encoding in one step) — [`notebooks/column-transformer.ipynb`](notebooks/column-transformer.ipynb)
+- [x] Column Transformer (imputation + encoding in one step) — [`notebooks/01-preprocessing/column-transformer.ipynb`](notebooks/01-preprocessing/column-transformer.ipynb)
 - [ ] Outlier detection and treatment
 - [ ] Feature selection
 - [ ] Train/test split & cross-validation
@@ -100,7 +102,7 @@ uv run jupyter lab
 
 - [ ] Hyperparameter tuning (Grid, Random, Bayesian search)
 - [ ] Bias-variance trade-off
-- [x] End-to-end workflow without a pipeline (impute, encode, train a decision tree, export with pickle) — [`notebooks/without-pipeline.ipynb`](notebooks/without-pipeline.ipynb)
+- [x] End-to-end workflow without a pipeline (impute, encode, train a decision tree, export with pickle) — [`without-pipeline-train`](notebooks/06-model-tuning/without-pipeline-train.ipynb), [`without-pipeline-predict`](notebooks/06-model-tuning/without-pipeline-predict.ipynb)
 - [ ] Pipelines with scikit-learn
 
 ### 7. Deep Learning
@@ -130,6 +132,8 @@ uv run jupyter lab
 ## Notebook Conventions
 
 - One concept per notebook, named in `kebab-case` (e.g. `z-score-standardisation.ipynb`)
+- Notebooks live in the folder for their roadmap section (e.g. `notebooks/01-preprocessing/`)
+- Lessons with several notebooks share a name prefix (e.g. `without-pipeline-train.ipynb`, `without-pipeline-predict.ipynb`) and save models to `models/<lesson>/`
 - Each notebook follows: **Concept → Data loading → Implementation → Visualisation → Takeaways**
 - Download datasets with `kagglehub` so results are reproducible
 
@@ -139,7 +143,7 @@ The repeated steps live in the `ml` package, which `uv sync` installs into `.ven
 
 | Module | Helpers |
 | --- | --- |
-| `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)` |
+| `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)`; `save_model(obj, lesson, name)` / `load_model(lesson, name)` pickle to and from `models/<lesson>/<name>.pkl` |
 | `ml.preprocessing` | `split_features_target(df, target, features=None)` takes columns by name or position (e.g. `target=-1, features=slice(0, 2)`); `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)` |
 | `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts |
 
