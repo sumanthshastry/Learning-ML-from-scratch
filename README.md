@@ -49,7 +49,7 @@ uv run jupyter lab
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
-| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb` |
+| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb` |
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 
 ## Learning Roadmap
@@ -67,6 +67,9 @@ uv run jupyter lab
 - [x] Column Transformer (imputation + encoding in one step) — [`notebooks/01-preprocessing/column-transformer.ipynb`](notebooks/01-preprocessing/column-transformer.ipynb)
 - [x] Function Transformer (log, sqrt, cube root, square, reciprocal, Yeo-Johnson; Q-Q plots and model comparison) — [`notebooks/01-preprocessing/function-transformer.ipynb`](notebooks/01-preprocessing/function-transformer.ipynb)
 - [x] Power Transformer (Box-Cox and Yeo-Johnson, lambdas, R² of linear regression before/after) — [`notebooks/01-preprocessing/power-transformer.ipynb`](notebooks/01-preprocessing/power-transformer.ipynb)
+- [x] Discretization (uniform, quantile and k-means binning with `KBinsDiscretizer`, bin edges and labels, before/after plots) — [`notebooks/01-preprocessing/discretization-encoding.ipynb`](notebooks/01-preprocessing/discretization-encoding.ipynb)
+- [x] Binarization (`Binarizer` on a family-size feature) — [`notebooks/01-preprocessing/binarization-encoding.ipynb`](notebooks/01-preprocessing/binarization-encoding.ipynb)
+- [ ] Discretization (custom bins with `pd.cut`, one-hot encoded bins)
 - [ ] Quantile Transformer
 - [ ] Outlier detection and treatment
 - [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
@@ -154,10 +157,10 @@ The repeated steps live in the `ml` package, which `uv sync` installs into `.ven
 | Module | Helpers |
 | --- | --- |
 | `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)`; `save_model(obj, lesson, name)` / `load_model(lesson, name)` pickle to and from `models/<lesson>/<name>.pkl` |
-| `ml.preprocessing` | `split_features_target(df, target, features=None)` takes columns by name or position (e.g. `target=-1, features=slice(0, 2)`); `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)`; `compare_transforms(x_train, x_test, y_train, y_test, models, transforms=None)` scores each model under each transform (log, sqrt, square, reciprocal, Yeo-Johnson by default, or your own functions / transformers) |
-| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts; `plot_transform_scores(results)` bar-charts the table from `compare_transforms`; `plot_qq_comparison(x)` draws before/after Q-Q plots for every transform; `plot_distribution_qq(x)` draws each column's histogram next to its Q-Q plot; `plot_hist_comparison(before, after)` draws before/after histograms per column |
+| `ml.preprocessing` | `split_features_target(df, target, features=None)` takes columns by name or position (e.g. `target=-1, features=slice(0, 2)`); `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)`; `discretize(x_train, x_test, n_bins, strategy)` bins columns with `uniform`, `quantile` or `kmeans`, fitting on train only; `bin_labels(values, kbins)` gives each value's interval label, consistent with the bin numbers; `compare_transforms(x_train, x_test, y_train, y_test, models, transforms=None)` scores each model under each transform (log, sqrt, square, reciprocal, Yeo-Johnson by default, or your own functions / transformers) |
+| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts; `plot_transform_scores(results)` bar-charts the table from `compare_transforms`; `plot_qq_comparison(x)` draws before/after Q-Q plots for every transform; `plot_distribution_qq(x)` draws each column's histogram next to its Q-Q plot; `plot_hist_comparison(before, after)` draws before/after histograms per column; `plot_discretization(x, strategy, n_bins)` draws each column's histogram with bin edges next to the rows per bin, then shows a random sample of values, bin numbers and labels |
 
-Notebooks load the extension `%autoreload 2`, so edits to `src/ml` are picked up without restarting the kernel.
+Notebooks load the extension `%autoreload 2`, so edits to function bodies in `src/ml` are picked up without restarting the kernel. New helpers, renames and new imports need a kernel restart.
 
 ## Resources
 

@@ -1,5 +1,6 @@
 from ml.data import DATASETS_DIR, MODELS_DIR, download_dataset, load_csv, load_model, save_model
 from ml.plots import (
+    plot_discretization,
     plot_distribution_qq,
     plot_hist_comparison,
     plot_kde_comparison,
@@ -7,17 +8,30 @@ from ml.plots import (
     plot_scatter_comparison,
     plot_transform_scores,
 )
-from ml.preprocessing import COMMON_TRANSFORMS, compare_stats, compare_transforms, scale, split_features_target
+from ml.preprocessing import (
+    COMMON_TRANSFORMS,
+    DISCRETIZE_STRATEGIES,
+    bin_labels,
+    compare_stats,
+    compare_transforms,
+    discretize,
+    scale,
+    split_features_target,
+)
 
 __all__ = [
     "COMMON_TRANSFORMS",
     "DATASETS_DIR",
+    "DISCRETIZE_STRATEGIES",
     "MODELS_DIR",
+    "bin_labels",
     "compare_stats",
     "compare_transforms",
+    "discretize",
     "download_dataset",
     "load_csv",
     "load_model",
+    "plot_discretization",
     "plot_distribution_qq",
     "plot_hist_comparison",
     "plot_kde_comparison",

@@ -6,7 +6,7 @@ from sklearn.base import TransformerMixin, clone
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import cross_val_score, train_test_split
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import FunctionTransformer, PowerTransformer
+from sklearn.preprocessing import FunctionTransformer, KBinsDiscretizer, PowerTransformer
 
 
 def _reciprocal(x):
@@ -156,3 +156,46 @@ def compare_stats(before: pd.DataFrame, after: pd.DataFrame, decimals: int = 1) 
         {"before": np.round(before.describe(), decimals), "after": np.round(after.describe(), decimals)},
         axis=1,
     )
+
+
+DISCRETIZE_STRATEGIES = ("uniform", "quantile", "kmeans")
+
+
+def discretize(
+    x_train: pd.DataFrame,
+    x_test: pd.DataFrame | None = None,
+    n_bins: int | dict[str, int] = 10,
+    strategy: str = "quantile",
+    columns: list[str] | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame | None, KBinsDiscretizer]:
+    """Bin ``columns`` into ordinal bin numbers; fit on ``x_train`` only.
+
+    ``strategy`` is one of ``uniform`` (equal width), ``quantile`` (equal count) or ``kmeans``
+    (1-D clusters). ``n_bins`` can be an int or ``{column: n_bins}``.
+    Returns ``(train_binned, test_binned_or_None, fitted_discretizer)``; the binned frames keep the
+    original index and column names, so they can be placed next to the raw values.
+    """
+    if strategy not in DISCRETIZE_STRATEGIES:
+        raise ValueError(f"strategy must be one of {DISCRETIZE_STRATEGIES}, got {strategy!r}")
+    columns = list(columns if columns is not None else x_train.columns)
+    bins = [n_bins[c] for c in columns] if isinstance(n_bins, dict) else n_bins
+    kbins = KBinsDiscretizer(n_bins=bins, encode="ordinal", strategy=strategy)
+    train = pd.DataFrame(kbins.fit_transform(x_train[columns]), index=x_train.index, columns=columns)
+    test = None
+    if x_test is not None:
+        test = pd.DataFrame(kbins.transform(x_test[columns]), index=x_test.index, columns=columns)
+    return train, test, kbins
+
+
+def bin_labels(values: pd.Series, kbins: KBinsDiscretizer, column: str | int = 0) -> pd.Series:
+    """Interval label of every value, consistent with ``kbins`` bin numbers.
+
+    ``column`` is the feature's name or position in ``kbins`` (default: the first/only one).
+
+    ``KBinsDiscretizer`` bins are left-closed ``[a, b)`` while ``pd.cut`` defaults to ``(a, b]``,
+    so use ``right=False`` and nudge the last edge up to keep the maximum in the last bin.
+    """
+    index = list(kbins.feature_names_in_).index(column) if isinstance(column, str) else column
+    edges = kbins.bin_edges_[index].copy()
+    edges[-1] = np.nextafter(edges[-1], np.inf)
+    return pd.cut(values, bins=edges, right=False)

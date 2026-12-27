@@ -3,8 +3,9 @@ import numpy as np
 import pandas as pd
 import scipy.stats as stats
 import seaborn as sns
+from IPython.display import display
 
-from ml.preprocessing import COMMON_TRANSFORMS, to_transformer
+from ml.preprocessing import COMMON_TRANSFORMS, DISCRETIZE_STRATEGIES, bin_labels, discretize, to_transformer
 
 
 def plot_scatter_comparison(
@@ -116,3 +117,41 @@ def plot_qq_comparison(
             axes[row, 1].set_title(f"{column}: after {name}")
         fig.tight_layout()
         plt.show()
+
+
+def plot_discretization(
+    x: pd.DataFrame,
+    strategy: str = "quantile",
+    n_bins: int | dict[str, int] = 10,
+    columns: list[str] | None = None,
+    sample_size: int = 5,
+    random_state: int | None = None,
+) -> None:
+    """One row per column: before (histogram + bin edges) and after (rows per bin), side by side.
+
+    Also shows ``sample_size`` random rows (value, bin number and interval label per column).
+    """
+    columns = list(columns if columns is not None else x.columns)
+    binned, _, kbins = discretize(x, n_bins=n_bins, strategy=strategy, columns=columns)
+    fig, axes = plt.subplots(len(columns), 2, figsize=(12, 4 * len(columns)), squeeze=False)
+    for row, column in enumerate(columns):
+        before, after = axes[row]
+        before.hist(x[column], bins=30, color="steelblue")
+        for edge in kbins.bin_edges_[row]:
+            before.axvline(edge, color="red", linewidth=0.8)
+        before.set_title(f"{column} - before")
+
+        counts = binned[column].astype(int).value_counts().sort_index()
+        after.bar(counts.index, counts.values, color="indianred")
+        after.set_xlabel("bin number")
+        after.set_title(f"{column} - after ({strategy}, {kbins.n_bins_[row]} bins)")
+    plt.tight_layout()
+    plt.show()
+
+    result = pd.DataFrame(index=x.index)
+    for row, column in enumerate(columns):
+        result[column] = x[column]
+        result[f"{column}_bin"] = binned[column]
+        result[f"{column}_label"] = bin_labels(x[column], kbins, row)
+    if sample_size:
+        display(result.sample(min(sample_size, len(result)), random_state=random_state))
