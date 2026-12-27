@@ -50,6 +50,7 @@ uv run jupyter lab
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
 | Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb` |
+| Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 
 ## Learning Roadmap
 
@@ -65,6 +66,8 @@ uv run jupyter lab
 - [ ] Encoding categorical data (Target)
 - [x] Column Transformer (imputation + encoding in one step) — [`notebooks/01-preprocessing/column-transformer.ipynb`](notebooks/01-preprocessing/column-transformer.ipynb)
 - [x] Function Transformer (log, sqrt, cube root, square, reciprocal, Yeo-Johnson; Q-Q plots and model comparison) — [`notebooks/01-preprocessing/function-transformer.ipynb`](notebooks/01-preprocessing/function-transformer.ipynb)
+- [x] Power Transformer (Box-Cox and Yeo-Johnson, lambdas, R² of linear regression before/after) — [`notebooks/01-preprocessing/power-transformer.ipynb`](notebooks/01-preprocessing/power-transformer.ipynb)
+- [ ] Quantile Transformer
 - [ ] Outlier detection and treatment
 - [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
 - [ ] Feature selection (RFE, model-based, variance threshold)
@@ -73,18 +76,20 @@ uv run jupyter lab
 
 ### 2. Supervised Learning: Regression
 
-- [ ] Simple & multiple linear regression
+- [ ] Simple & multiple linear regression (used as a model in [`power-transformer`](notebooks/01-preprocessing/power-transformer.ipynb); coefficients and assumptions not studied yet)
 - [ ] Polynomial regression
 - [ ] Regularisation (Ridge, Lasso, ElasticNet)
-- [ ] Regression metrics (MAE, MSE, RMSE, R²)
+- [x] Regression metrics (R² score) — [`power-transformer`](notebooks/01-preprocessing/power-transformer.ipynb)
+- [ ] Regression metrics (MAE, MSE, RMSE, adjusted R²)
 
 ### 3. Supervised Learning: Classification
 
-- [ ] Logistic regression
+- [ ] Logistic regression (used as a model in [`function-transformer`](notebooks/01-preprocessing/function-transformer.ipynb); algorithm not studied yet)
 - [ ] K-Nearest Neighbours
 - [ ] Naive Bayes
 - [ ] Support Vector Machines
-- [ ] Decision trees
+- [ ] Decision trees (used as a model in [`function-transformer`](notebooks/01-preprocessing/function-transformer.ipynb) and the Titanic pipeline notebooks; splits, depth and pruning not studied yet)
+- [x] Classification metrics (accuracy score) — [`function-transformer`](notebooks/01-preprocessing/function-transformer.ipynb), [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
 - [ ] Classification metrics (confusion matrix, precision, recall, F1, ROC-AUC)
 
 ### 4. Ensemble Methods
@@ -126,6 +131,7 @@ uv run jupyter lab
 ### 9. MLOps
 
 - [ ] Experiment tracking (MLflow)
+- [x] Model export and loading with pickle (`save_model` / `load_model`) — [`without-pipeline-predict`](notebooks/06-model-tuning/without-pipeline-predict.ipynb), [`with-pipeline-predict`](notebooks/06-model-tuning/with-pipeline-predict.ipynb)
 - [ ] Model serving
 - [ ] ML pipelines
 
@@ -149,7 +155,7 @@ The repeated steps live in the `ml` package, which `uv sync` installs into `.ven
 | --- | --- |
 | `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)`; `save_model(obj, lesson, name)` / `load_model(lesson, name)` pickle to and from `models/<lesson>/<name>.pkl` |
 | `ml.preprocessing` | `split_features_target(df, target, features=None)` takes columns by name or position (e.g. `target=-1, features=slice(0, 2)`); `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)`; `compare_transforms(x_train, x_test, y_train, y_test, models, transforms=None)` scores each model under each transform (log, sqrt, square, reciprocal, Yeo-Johnson by default, or your own functions / transformers) |
-| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts; `plot_transform_scores(results)` bar-charts the table from `compare_transforms`; `plot_qq_comparison(x)` draws before/after Q-Q plots for every transform |
+| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts; `plot_transform_scores(results)` bar-charts the table from `compare_transforms`; `plot_qq_comparison(x)` draws before/after Q-Q plots for every transform; `plot_distribution_qq(x)` draws each column's histogram next to its Q-Q plot; `plot_hist_comparison(before, after)` draws before/after histograms per column |
 
 Notebooks load the extension `%autoreload 2`, so edits to `src/ml` are picked up without restarting the kernel.
 

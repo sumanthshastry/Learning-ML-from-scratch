@@ -60,6 +60,37 @@ def plot_transform_scores(
     plt.show()
 
 
+def plot_distribution_qq(
+    x: pd.DataFrame,
+    columns: list[str] | None = None,
+    figsize: tuple[float, float] = (14, 4),
+) -> None:
+    """For each column, draw its histogram (with KDE) next to its Q-Q plot against a normal distribution."""
+    for column in columns or list(x.columns):
+        fig, (ax_hist, ax_qq) = plt.subplots(ncols=2, figsize=figsize)
+        sns.histplot(x[column], kde=True, ax=ax_hist)
+        ax_hist.set_title(column)
+        stats.probplot(x[column].dropna().to_numpy(), plot=ax_qq)
+        ax_qq.set_title(column)
+        plt.show()
+
+
+def plot_hist_comparison(
+    before: pd.DataFrame,
+    after: pd.DataFrame,
+    columns: list[str] | None = None,
+    titles: tuple[str, str] = ("before", "after"),
+    figsize: tuple[float, float] = (14, 4),
+) -> None:
+    """For each column, draw its histogram (with KDE) before and after a transformation, side by side."""
+    for column in columns or list(after.columns):
+        fig, axes = plt.subplots(ncols=2, figsize=figsize)
+        for ax, data, title in zip(axes, (before, after), titles):
+            sns.histplot(data[column], kde=True, ax=ax)
+            ax.set_title(f"{title} {column}")
+        plt.show()
+
+
 def plot_qq_comparison(
     x: pd.DataFrame,
     transforms: dict | None = None,
