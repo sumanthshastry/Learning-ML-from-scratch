@@ -1,4 +1,4 @@
-from typing import Any, Callable
+from typing import Any, Callable, overload
 
 import numpy as np
 import pandas as pd
@@ -67,19 +67,57 @@ def compare_transforms(
     return pd.DataFrame.from_dict(rows, orient="index").round(3)
 
 
+SplitResult = tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]
+
+
+@overload
 def split_features_target(
     df: pd.DataFrame,
     target: str | int,
     features: list[str] | slice | None = None,
     test_size: float = 0.3,
     random_state: int = 0,
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
-    """Return ``x_train, x_test, y_train, y_test``.
+) -> SplitResult: ...
 
-    ``target`` is a column name or position (e.g. ``-1`` for the last column).
-    ``features`` is a list of column names or a positional slice (e.g. ``slice(0, 2)``);
-    by default every column except the target is used.
+
+@overload
+def split_features_target(
+    x: pd.DataFrame,
+    y: pd.Series,
+    *,
+    test_size: float = 0.3,
+    random_state: int = 0,
+) -> SplitResult: ...
+
+
+def split_features_target(
+    df: pd.DataFrame,
+    target: str | int | pd.Series | None = None,
+    features: list[str] | slice | None = None,
+    test_size: float = 0.3,
+    random_state: int = 0,
+    *,
+    y: pd.Series | None = None,
+) -> SplitResult:
+    """Return ``x_train, x_test, y_train, y_test``. Two call styles:
+
+    1. From one DataFrame: ``split_features_target(df, target="Survived", features=["Age", "Fare"])``.
+       ``target`` is a column name or position (e.g. ``-1`` for the last column).
+       ``features`` is a list of column names or a positional slice (e.g. ``slice(0, 2)``);
+       by default every column except the target is used.
+    2. From an existing ``x`` and ``y``: ``split_features_target(x, y)`` (``y`` may be positional or keyword).
     """
+    if isinstance(target, pd.Series):
+        y, target = target, None
+
+    if y is not None:
+        if target is not None or features is not None:
+            raise TypeError("Pass either (x, y) or (df, target[, features]), not both.")
+        return train_test_split(df, y, test_size=test_size, random_state=random_state)
+
+    if target is None:
+        raise TypeError("Provide `target` (column name/position) or `y`.")
+
     target_name = df.columns[target] if isinstance(target, int) else target
 
     if features is None:
