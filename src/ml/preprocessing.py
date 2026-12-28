@@ -199,3 +199,38 @@ def bin_labels(values: pd.Series, kbins: KBinsDiscretizer, column: str | int = 0
     edges = kbins.bin_edges_[index].copy()
     edges[-1] = np.nextafter(edges[-1], np.inf)
     return pd.cut(values, bins=edges, right=False)
+
+
+def make_missing(df: pd.DataFrame, column: str, frac: float = 0.05, random_state: int | None = 7) -> pd.DataFrame:
+    """Copy of ``df`` with ``frac`` of the values in ``column`` removed at random (missing completely at random).
+
+    Use a ``random_state`` different from the one used for the train/test split, otherwise both
+    shuffle the rows the same way and all the removed values end up in the test set.
+    """
+    out = df.copy()
+    out.loc[out.sample(frac=frac, random_state=random_state).index, column] = np.nan
+    return out
+
+
+def impute_variants(series: pd.Series, fills: dict[str, float | str]) -> pd.DataFrame:
+    """Fill the missing values of ``series`` several ways, one column per entry of ``fills``.
+
+    A fill is a number, or ``"mean"`` / ``"median"`` (computed from ``series`` itself, so pass the
+    training data). Column names are the keys of ``fills``.
+    """
+    return pd.DataFrame(
+        {label: series.fillna(getattr(series, fill)() if isinstance(fill, str) else fill) for label, fill in fills.items()}
+    )
+
+
+def imputation_summary(original: pd.Series, variants: pd.DataFrame) -> pd.DataFrame:
+    """Missing count, mean, median and variance of the original column and of each imputed variant."""
+    data = pd.concat([original.rename("original"), variants], axis=1)
+    return pd.DataFrame(
+        {
+            "missing": data.isnull().sum(),
+            "mean": data.mean(),
+            "median": data.median(),
+            "variance": data.var(),
+        }
+    )

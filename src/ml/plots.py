@@ -181,3 +181,27 @@ def plot_overlay_comparison(
         ax_pdf.legend()
         fig.tight_layout()
         plt.show()
+
+
+def plot_imputation_comparison(
+    original: pd.Series,
+    variants: pd.DataFrame,
+    kind: str = "kde",
+    figsize: tuple[float, float] = (8, 5),
+) -> None:
+    """Plot a column with missing values next to its imputed variants (``impute_variants``).
+
+    ``kind="kde"`` overlays the density curves; ``kind="box"`` draws one box plot per version.
+    """
+    data = pd.concat([original, variants.add_prefix(f"{original.name}_")], axis=1)
+    fig, ax = plt.subplots(figsize=figsize)
+    if kind == "kde":
+        data.plot(kind="kde", ax=ax)
+    elif kind == "box":
+        data.boxplot(ax=ax)
+    else:
+        raise ValueError(f"kind must be 'kde' or 'box', got {kind!r}")
+    ax.set_title(f"{original.name}: original vs imputed")
+    if kind == "kde":
+        ax.legend(loc="best")
+    plt.show()
