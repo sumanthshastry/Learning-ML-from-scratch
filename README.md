@@ -49,7 +49,7 @@ uv run jupyter lab
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
-| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb` |
+| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb`, `handle-mixed-dataset.ipynb` |
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 
 ## Learning Roadmap
@@ -71,6 +71,7 @@ uv run jupyter lab
 - [x] Binarization (`Binarizer` on a family-size feature) — [`notebooks/01-preprocessing/binarization-encoding.ipynb`](notebooks/01-preprocessing/binarization-encoding.ipynb)
 - [ ] Discretization (custom bins with `pd.cut`, one-hot encoded bins)
 - [ ] Quantile Transformer
+- [x] Mixed variables (split numeric and text parts of Cabin, Ticket and a mixed count column) — [`notebooks/01-preprocessing/handle-mixed-dataset.ipynb`](notebooks/01-preprocessing/handle-mixed-dataset.ipynb)
 - [ ] Outlier detection and treatment
 - [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
 - [ ] Feature selection (RFE, model-based, variance threshold)
