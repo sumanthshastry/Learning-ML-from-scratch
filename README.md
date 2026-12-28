@@ -51,6 +51,7 @@ uv run jupyter lab
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
 | Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb`, `handle-mixed-dataset.ipynb` |
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
+| Sales Orders | [Kaggle: vincentcornlius/sales-orders](https://www.kaggle.com/datasets/vincentcornlius/sales-orders) | `handle-datetime-dataset.ipynb` |
 
 ## Learning Roadmap
 
@@ -72,6 +73,7 @@ uv run jupyter lab
 - [ ] Discretization (custom bins with `pd.cut`, one-hot encoded bins)
 - [ ] Quantile Transformer
 - [x] Mixed variables (split numeric and text parts of Cabin, Ticket and a mixed count column) — [`notebooks/01-preprocessing/handle-mixed-dataset.ipynb`](notebooks/01-preprocessing/handle-mixed-dataset.ipynb)
+- [x] Date and time features (year, month, week, weekday, hour and time differences with `.dt`) — [`notebooks/01-preprocessing/handle-datetime-dataset.ipynb`](notebooks/01-preprocessing/handle-datetime-dataset.ipynb)
 - [ ] Outlier detection and treatment
 - [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
 - [ ] Feature selection (RFE, model-based, variance threshold)
