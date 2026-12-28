@@ -52,6 +52,7 @@ uv run jupyter lab
 | Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb`, `handle-mixed-dataset.ipynb` |
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 | Sales Orders | [Kaggle: vincentcornlius/sales-orders](https://www.kaggle.com/datasets/vincentcornlius/sales-orders) | `handle-datetime-dataset.ipynb` |
+| Data Science Job (HR analytics) | Local file `datasets/data-science/data_science_job.csv` (Kaggle source not recorded) | `handle-missing-caa.ipynb` |
 
 ## Learning Roadmap
 
@@ -61,7 +62,8 @@ uv run jupyter lab
 - [x] Normalisation (Min-Max) — [`notebooks/01-preprocessing/min-max-normalisation.ipynb`](notebooks/01-preprocessing/min-max-normalisation.ipynb)
 - [ ] Normalisation (Robust, MaxAbs scaling)
 - [x] Handling missing values (mean / most-frequent imputation) — [`column-transformer`](notebooks/01-preprocessing/column-transformer.ipynb), [`without-pipeline-train`](notebooks/06-model-tuning/without-pipeline-train.ipynb)
-- [ ] Handling missing values (missing-data analysis, missing indicators, median / KNN / iterative imputation)
+- [x] Handling missing values (missing-data analysis, complete case analysis with before/after distribution checks) — [`notebooks/01-preprocessing/handle-missing-caa.ipynb`](notebooks/01-preprocessing/handle-missing-caa.ipynb)
+- [ ] Handling missing values (missing indicators, median / KNN / iterative imputation)
 - [x] Encoding categorical data (Ordinal) — [`notebooks/01-preprocessing/ordinal-encoding.ipynb`](notebooks/01-preprocessing/ordinal-encoding.ipynb)
 - [x] Encoding categorical data (One-Hot) — [`notebooks/01-preprocessing/one-hot-encoding.ipynb`](notebooks/01-preprocessing/one-hot-encoding.ipynb)
 - [ ] Encoding categorical data (Target)
@@ -161,7 +163,7 @@ The repeated steps live in the `ml` package, which `uv sync` installs into `.ven
 | --- | --- |
 | `ml.data` | `download_dataset(handle, name)` downloads into `datasets/<name>` (skips if present); `load_csv(name, file)`; `save_model(obj, lesson, name)` / `load_model(lesson, name)` pickle to and from `models/<lesson>/<name>.pkl` |
 | `ml.preprocessing` | `split_features_target(df, target, features=None)` takes columns by name or position (e.g. `target=-1, features=slice(0, 2)`); `scale(scaler, x_train, x_test)` fits on train only and returns DataFrames; `compare_stats(before, after)`; `discretize(x_train, x_test, n_bins, strategy)` bins columns with `uniform`, `quantile` or `kmeans`, fitting on train only; `bin_labels(values, kbins)` gives each value's interval label, consistent with the bin numbers; `compare_transforms(x_train, x_test, y_train, y_test, models, transforms=None)` scores each model under each transform (log, sqrt, square, reciprocal, Yeo-Johnson by default, or your own functions / transformers) |
-| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts; `plot_transform_scores(results)` bar-charts the table from `compare_transforms`; `plot_qq_comparison(x)` draws before/after Q-Q plots for every transform; `plot_distribution_qq(x)` draws each column's histogram next to its Q-Q plot; `plot_hist_comparison(before, after)` draws before/after histograms per column; `plot_discretization(x, strategy, n_bins)` draws each column's histogram with bin edges next to the rows per bin, then shows a random sample of values, bin numbers and labels |
+| `ml.plots` | `plot_scatter_comparison(...)` and `plot_kde_comparison(...)` for before/after charts; `plot_transform_scores(results)` bar-charts the table from `compare_transforms`; `plot_qq_comparison(x)` draws before/after Q-Q plots for every transform; `plot_distribution_qq(x)` draws each column's histogram next to its Q-Q plot; `plot_hist_comparison(before, after)` draws before/after histograms per column; `plot_overlay_comparison(full, reduced, columns)` overlays histograms and density curves of the given columns for two versions of a dataset (e.g. before and after dropping rows); `plot_discretization(x, strategy, n_bins)` draws each column's histogram with bin edges next to the rows per bin, then shows a random sample of values, bin numbers and labels |
 
 Notebooks load the extension `%autoreload 2`, so edits to function bodies in `src/ml` are picked up without restarting the kernel. New helpers, renames and new imports need a kernel restart.
 

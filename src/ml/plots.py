@@ -155,3 +155,29 @@ def plot_discretization(
         result[f"{column}_label"] = bin_labels(x[column], kbins, row)
     if sample_size:
         display(result.sample(min(sample_size, len(result)), random_state=random_state))
+
+
+def plot_overlay_comparison(
+    full: pd.DataFrame,
+    reduced: pd.DataFrame,
+    columns: list[str],
+    labels: tuple[str, str] = ("Full dataset", "After CCA"),
+    bins: int = 50,
+    figsize: tuple[float, float] = (14, 4),
+) -> None:
+    """For each of the given numerical ``columns``, overlay ``full`` and ``reduced`` as histograms and as
+    density curves. If the two curves match, the rows removed from ``full`` were a random sample of it
+    (missing completely at random).
+    """
+    colors = ("red", "green")
+    for column in columns:
+        fig, (ax_hist, ax_pdf) = plt.subplots(ncols=2, figsize=figsize)
+        for data, label, color, alpha in zip((full, reduced), labels, colors, (1.0, 0.8)):
+            data[column].hist(bins=bins, ax=ax_hist, density=True, color=color, alpha=alpha, label=label)
+            data[column].plot.density(ax=ax_pdf, color=color, label=label)
+        ax_hist.set_title(f"{column}: histogram")
+        ax_pdf.set_title(f"{column}: density")
+        ax_hist.legend()
+        ax_pdf.legend()
+        fig.tight_layout()
+        plt.show()
