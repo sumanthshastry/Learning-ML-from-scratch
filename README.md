@@ -52,6 +52,7 @@ uv run jupyter lab
 | Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb`, `handle-mixed-dataset.ipynb`, `handle-missing-mean-median-imputation.ipynb`, `handle-missing-arbitrary-numerical-imputation.ipynb` |
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 | Sales Orders | [Kaggle: vincentcornlius/sales-orders](https://www.kaggle.com/datasets/vincentcornlius/sales-orders) | `handle-datetime-dataset.ipynb` |
+| Housing Price (Ames, advanced regression) | [Kaggle: georgesnasrallah177/housing-price-advanced-regression](https://www.kaggle.com/datasets/georgesnasrallah177/housing-price-advanced-regression) | `handle-missing-category-imputation.ipynb`, `handle-missing-category-frequent-value-imputation.ipynb` |
 | Data Science Job (HR analytics) | Local file `datasets/data-science/data_science_job.csv` (Kaggle source not recorded) | `handle-missing-caa.ipynb` |
 
 ## Learning Roadmap
@@ -63,6 +64,7 @@ uv run jupyter lab
 - [ ] Normalisation (Robust, MaxAbs scaling)
 - [x] Handling missing values (mean / median / most-frequent / arbitrary value imputation) — [`column-transformer`](notebooks/01-preprocessing/column-transformer.ipynb), [`without-pipeline-train`](notebooks/06-model-tuning/without-pipeline-train.ipynb), [`handle-missing-mean-median-imputation`](notebooks/01-preprocessing/handle-missing-mean-median-imputation.ipynb), [`handle-missing-arbitrary-numerical-imputation`](notebooks/01-preprocessing/handle-missing-arbitrary-numerical-imputation.ipynb)
 - [x] Handling missing values (missing-data analysis, complete case analysis with before/after distribution checks) — [`notebooks/01-preprocessing/handle-missing-caa.ipynb`](notebooks/01-preprocessing/handle-missing-caa.ipynb)
+- [x] Handling missing values (categorical: missing category and most-frequent imputation) — [`handle-missing-category-imputation`](notebooks/01-preprocessing/handle-missing-category-imputation.ipynb), [`handle-missing-category-frequent-value-imputation`](notebooks/01-preprocessing/handle-missing-category-frequent-value-imputation.ipynb)
 - [ ] Handling missing values (missing indicators, KNN / iterative imputation)
 - [x] Encoding categorical data (Ordinal) — [`notebooks/01-preprocessing/ordinal-encoding.ipynb`](notebooks/01-preprocessing/ordinal-encoding.ipynb)
 - [x] Encoding categorical data (One-Hot) — [`notebooks/01-preprocessing/one-hot-encoding.ipynb`](notebooks/01-preprocessing/one-hot-encoding.ipynb)
