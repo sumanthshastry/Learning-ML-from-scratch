@@ -53,6 +53,7 @@ uv run jupyter lab
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 | Sales Orders | [Kaggle: vincentcornlius/sales-orders](https://www.kaggle.com/datasets/vincentcornlius/sales-orders) | `handle-datetime-dataset.ipynb` |
 | Housing Price (Ames, advanced regression) | [Kaggle: georgesnasrallah177/housing-price-advanced-regression](https://www.kaggle.com/datasets/georgesnasrallah177/housing-price-advanced-regression) | `handle-missing-category-imputation.ipynb`, `handle-missing-category-frequent-value-imputation.ipynb`, `handle-missing-random-sample-categorical-imputation.ipynb` |
+| 50 Startups | [Kaggle: sagarkhairnardd/50-startup](https://www.kaggle.com/datasets/sagarkhairnardd/50-startup) | `handle-missing-mice.ipynb`, `handle-missing-iterative-imputation.ipynb` |
 | Data Science Job (HR analytics) | Local file `datasets/data-science/data_science_job.csv` (Kaggle source not recorded) | `handle-missing-caa.ipynb` |
 
 ## Learning Roadmap
@@ -69,7 +70,7 @@ uv run jupyter lab
 - [x] Handling missing values (missing indicator) — [`handle-missing-indicator`](notebooks/01-preprocessing/handle-missing-indicator.ipynb)
 - [x] Handling missing values (choosing the imputation strategy with a `GridSearchCV` over a pipeline) — [`handle-missing-automatic-select-imputation`](notebooks/01-preprocessing/handle-missing-automatic-select-imputation.ipynb)
 - [x] Handling missing values (KNN imputation) — [`handle-missing-knn-imputer`](notebooks/01-preprocessing/handle-missing-knn-imputer.ipynb)
-- [ ] Handling missing values (iterative imputation)
+- [x] Handling missing values (iterative imputation / MICE, done by hand) — [`handle-missing-mice`](notebooks/01-preprocessing/handle-missing-mice.ipynb), [`handle-missing-iterative-imputation`](notebooks/01-preprocessing/handle-missing-iterative-imputation.ipynb)
 - [x] Encoding categorical data (Ordinal) — [`notebooks/01-preprocessing/ordinal-encoding.ipynb`](notebooks/01-preprocessing/ordinal-encoding.ipynb)
 - [x] Encoding categorical data (One-Hot) — [`notebooks/01-preprocessing/one-hot-encoding.ipynb`](notebooks/01-preprocessing/one-hot-encoding.ipynb)
 - [ ] Encoding categorical data (Target)
