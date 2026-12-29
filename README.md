@@ -49,7 +49,7 @@ uv run jupyter lab
 | Customer Purchase | [Kaggle: ybifoundation/customer-purchase](https://www.kaggle.com/datasets/ybifoundation/customer-purchase) | `ordinal-encoding.ipynb` |
 | Pre-owned Cars (India) | [Kaggle: mrmars1010/cars-india-pre-owned](https://www.kaggle.com/datasets/mrmars1010/cars-india-pre-owned) | `one-hot-encoding.ipynb` |
 | COVID Toy | [Kaggle: surajthakur21/covid-toy](https://www.kaggle.com/datasets/surajthakur21/covid-toy) | `column-transformer.ipynb` |
-| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb`, `handle-mixed-dataset.ipynb`, `handle-missing-mean-median-imputation.ipynb`, `handle-missing-arbitrary-numerical-imputation.ipynb`, `handle-missing-random-sample-numerical-imputation.ipynb`, `handle-missing-indicator.ipynb`, `handle-missing-automatic-select-imputation.ipynb` |
+| Titanic | [Kaggle: hesh97/titanicdataset-traincsv](https://www.kaggle.com/datasets/hesh97/titanicdataset-traincsv) | `without-pipeline-train.ipynb`, `with-pipeline-train.ipynb`, `function-transformer.ipynb`, `discretization-encoding.ipynb`, `binarization-encoding.ipynb`, `handle-mixed-dataset.ipynb`, `handle-missing-mean-median-imputation.ipynb`, `handle-missing-arbitrary-numerical-imputation.ipynb`, `handle-missing-random-sample-numerical-imputation.ipynb`, `handle-missing-indicator.ipynb`, `handle-missing-automatic-select-imputation.ipynb`, `handle-missing-knn-imputer.ipynb` |
 | Cement Manufacturing (Concrete) | [Kaggle: vinayakshanawad/cement-manufacturing-concrete-dataset](https://www.kaggle.com/datasets/vinayakshanawad/cement-manufacturing-concrete-dataset) | `power-transformer.ipynb` |
 | Sales Orders | [Kaggle: vincentcornlius/sales-orders](https://www.kaggle.com/datasets/vincentcornlius/sales-orders) | `handle-datetime-dataset.ipynb` |
 | Housing Price (Ames, advanced regression) | [Kaggle: georgesnasrallah177/housing-price-advanced-regression](https://www.kaggle.com/datasets/georgesnasrallah177/housing-price-advanced-regression) | `handle-missing-category-imputation.ipynb`, `handle-missing-category-frequent-value-imputation.ipynb`, `handle-missing-random-sample-categorical-imputation.ipynb` |
@@ -68,7 +68,8 @@ uv run jupyter lab
 - [x] Handling missing values (random sample imputation, numerical and categorical) — [`handle-missing-random-sample-numerical-imputation`](notebooks/01-preprocessing/handle-missing-random-sample-numerical-imputation.ipynb), [`handle-missing-random-sample-categorical-imputation`](notebooks/01-preprocessing/handle-missing-random-sample-categorical-imputation.ipynb)
 - [x] Handling missing values (missing indicator) — [`handle-missing-indicator`](notebooks/01-preprocessing/handle-missing-indicator.ipynb)
 - [x] Handling missing values (choosing the imputation strategy with a `GridSearchCV` over a pipeline) — [`handle-missing-automatic-select-imputation`](notebooks/01-preprocessing/handle-missing-automatic-select-imputation.ipynb)
-- [ ] Handling missing values (KNN / iterative imputation)
+- [x] Handling missing values (KNN imputation) — [`handle-missing-knn-imputer`](notebooks/01-preprocessing/handle-missing-knn-imputer.ipynb)
+- [ ] Handling missing values (iterative imputation)
 - [x] Encoding categorical data (Ordinal) — [`notebooks/01-preprocessing/ordinal-encoding.ipynb`](notebooks/01-preprocessing/ordinal-encoding.ipynb)
 - [x] Encoding categorical data (One-Hot) — [`notebooks/01-preprocessing/one-hot-encoding.ipynb`](notebooks/01-preprocessing/one-hot-encoding.ipynb)
 - [ ] Encoding categorical data (Target)
