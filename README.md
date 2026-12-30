@@ -54,6 +54,7 @@ uv run jupyter lab
 | Sales Orders | [Kaggle: vincentcornlius/sales-orders](https://www.kaggle.com/datasets/vincentcornlius/sales-orders) | `handle-datetime-dataset.ipynb` |
 | Housing Price (Ames, advanced regression) | [Kaggle: georgesnasrallah177/housing-price-advanced-regression](https://www.kaggle.com/datasets/georgesnasrallah177/housing-price-advanced-regression) | `handle-missing-category-imputation.ipynb`, `handle-missing-category-frequent-value-imputation.ipynb`, `handle-missing-random-sample-categorical-imputation.ipynb` |
 | 50 Startups | [Kaggle: sagarkhairnardd/50-startup](https://www.kaggle.com/datasets/sagarkhairnardd/50-startup) | `handle-missing-mice.ipynb`, `handle-missing-iterative-imputation.ipynb` |
+| Placement (simple linear regression) | [Kaggle: mayurdalvi/simple-linear-regression-placement-data](https://www.kaggle.com/datasets/mayurdalvi/simple-linear-regression-placement-data) | `outlier-zscore.ipynb` |
 | Data Science Job (HR analytics) | Local file `datasets/data-science/data_science_job.csv` (Kaggle source not recorded) | `handle-missing-caa.ipynb` |
 
 ## Learning Roadmap
@@ -83,7 +84,8 @@ uv run jupyter lab
 - [ ] Quantile Transformer
 - [x] Mixed variables (split numeric and text parts of Cabin, Ticket and a mixed count column) — [`notebooks/01-preprocessing/handle-mixed-dataset.ipynb`](notebooks/01-preprocessing/handle-mixed-dataset.ipynb)
 - [x] Date and time features (year, month, week, weekday, hour and time differences with `.dt`) — [`notebooks/01-preprocessing/handle-datetime-dataset.ipynb`](notebooks/01-preprocessing/handle-datetime-dataset.ipynb)
-- [ ] Outlier detection and treatment
+- [x] Outlier detection and treatment (z-score: trimming and capping) — [`outlier-zscore`](notebooks/01-preprocessing/outlier-zscore.ipynb)
+- [ ] Outlier detection and treatment (IQR / percentile methods)
 - [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
 - [ ] Feature selection (RFE, model-based, variance threshold)
 - [x] Train/test split & k-fold cross-validation (`cross_val_score`) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
