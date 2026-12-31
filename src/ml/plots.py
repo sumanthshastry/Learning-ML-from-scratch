@@ -205,3 +205,22 @@ def plot_imputation_comparison(
     if kind == "kde":
         ax.legend(loc="best")
     plt.show()
+
+
+def plot_before_after(before: pd.DataFrame, after: pd.DataFrame, column: str) -> None:
+    """Histogram and box plot of one column, before (top row) and after (bottom row).
+
+    Used to check an outlier treatment such as trimming or capping.
+    """
+    fig, axes = plt.subplots(2, 2, figsize=(16, 8))
+
+    sns.histplot(before[column], kde=True, ax=axes[0, 0])
+    sns.boxplot(x=before[column], ax=axes[0, 1])
+    axes[0, 0].set_title(f"{column}: before")
+
+    sns.histplot(after[column], kde=True, ax=axes[1, 0])
+    sns.boxplot(x=after[column], ax=axes[1, 1])
+    axes[1, 0].set_title(f"{column}: after")
+
+    plt.tight_layout()
+    plt.show()

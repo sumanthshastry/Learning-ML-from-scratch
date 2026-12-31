@@ -1,5 +1,6 @@
 from ml.data import DATASETS_DIR, MODELS_DIR, download_dataset, load_csv, load_model, save_model
 from ml.plots import (
+    plot_before_after,
     plot_discretization,
     plot_distribution_qq,
     plot_hist_comparison,
@@ -39,6 +40,7 @@ __all__ = [
     "download_dataset",
     "load_csv",
     "load_model",
+    "plot_before_after",
     "plot_discretization",
     "plot_distribution_qq",
     "plot_hist_comparison",
