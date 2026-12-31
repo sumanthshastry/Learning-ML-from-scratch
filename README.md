@@ -84,8 +84,8 @@ uv run jupyter lab
 - [ ] Quantile Transformer
 - [x] Mixed variables (split numeric and text parts of Cabin, Ticket and a mixed count column) — [`notebooks/01-preprocessing/handle-mixed-dataset.ipynb`](notebooks/01-preprocessing/handle-mixed-dataset.ipynb)
 - [x] Date and time features (year, month, week, weekday, hour and time differences with `.dt`) — [`notebooks/01-preprocessing/handle-datetime-dataset.ipynb`](notebooks/01-preprocessing/handle-datetime-dataset.ipynb)
-- [x] Outlier detection and treatment (z-score: trimming and capping) — [`outlier-zscore`](notebooks/01-preprocessing/outlier-zscore.ipynb)
-- [ ] Outlier detection and treatment (IQR / percentile methods)
+- [x] Outlier detection and treatment (z-score and IQR: trimming and capping) — [`outlier-zscore`](notebooks/01-preprocessing/outlier-zscore.ipynb)
+- [ ] Outlier detection and treatment (percentile / isolation-based methods)
 - [x] Feature selection (SelectKBest with chi-squared) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
 - [ ] Feature selection (RFE, model-based, variance threshold)
 - [x] Train/test split & k-fold cross-validation (`cross_val_score`) — [`with-pipeline-train`](notebooks/06-model-tuning/with-pipeline-train.ipynb)
@@ -178,6 +178,7 @@ Notebooks load the extension `%autoreload 2`, so edits to function bodies in `sr
 
 ## Resources
 
+- [100 Days of Machine Learning (CampusX, YouTube)](https://www.youtube.com/@campusx-official)
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
 - [Hands-On Machine Learning (Aurélien Géron)](https://github.com/ageron/handson-ml3)
 - [Kaggle Learn](https://www.kaggle.com/learn)
