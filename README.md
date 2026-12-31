@@ -13,7 +13,7 @@ A hands-on journey through machine learning, one Jupyter notebook at a time, usi
 ```
 .
 ├── datasets/     # Raw datasets, one subfolder per dataset (downloaded via kagglehub)
-├── docs/         # Theory notes (BASICS.md)
+├── docs/         # Learning path (BASICS.md), theory per stage (basics/), study notes (reading/)
 ├── models/       # Pickled models and fitted transformers, one subfolder per lesson
 ├── notebooks/    # Jupyter notebooks, one subfolder per roadmap section
 │   ├── 01-preprocessing/
